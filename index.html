@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stratagem Randomizer</title>
+  <meta name="description" content="Roll a random four-stratagem loadout for Helldivers 2, filtered by the warbonds you own.">
+  <link rel="icon" href="icons/orbital-precision-strike.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Stratagem Randomizer</h1>
+    <p class="sub">Four stratagems. No arguing with Super Earth.</p>
+  </header>
+
+  <main>
+    <section class="controls" aria-label="Roll options">
+      <div class="mode" role="radiogroup" aria-label="Mode">
+        <label class="mode-opt">
+          <input type="radio" name="mode" value="locked" checked>
+          <span><strong>Locked</strong><small>At most one vehicle, one backpack and one support weapon</small></span>
+        </label>
+        <label class="mode-opt">
+          <input type="radio" name="mode" value="pure">
+          <span><strong>Pure random</strong><small>Any four stratagems from the pool</small></span>
+        </label>
+      </div>
+      <button id="roll" class="roll" type="button">Roll loadout</button>
+      <p id="message" class="message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section aria-label="Loadout">
+      <ol id="loadout" class="loadout"></ol>
+      <p class="hint">Tap a stratagem to reroll just that slot.</p>
+    </section>
+
+    <section class="pool" aria-labelledby="pool-title">
+      <div class="pool-head">
+        <h2 id="pool-title">Stratagem pool</h2>
+        <span id="pool-count" class="pool-count"></span>
+      </div>
+      <p class="pool-help">Turn off warbonds you don't own, or single stratagems you don't want. Your choices are saved in this browser.</p>
+      <div class="pool-actions">
+        <button type="button" data-action="all">Select all</button>
+        <button type="button" data-action="base">Base game only</button>
+        <button type="button" data-action="none">Clear all</button>
+      </div>
+      <div id="groups"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Fan-made, not affiliated with Arrowhead Game Studios or Sony Interactive Entertainment. Stratagem data and icons from the <a href="https://helldivers.wiki.gg/wiki/Stratagems">Helldivers Wiki</a>.</p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
