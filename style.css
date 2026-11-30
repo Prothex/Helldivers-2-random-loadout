@@ -37,7 +37,6 @@ h1 {
   text-transform: uppercase;
   color: var(--accent);
 }
-.sub { margin: 4px 0 0; color: var(--muted); }
 
 /* Controls */
 .controls { margin: 24px 0 16px; }
