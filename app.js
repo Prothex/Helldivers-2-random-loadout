@@ -22,7 +22,7 @@
   // ---- State -------------------------------------------------------------
   // `disabled` holds names of stratagems removed from the pool, so stratagems
   // added to data.js later are in the pool by default.
-  var state = { mode: "restricted", disabled: {}, open: {} };
+  var state = { mode: "pure", disabled: {}, open: {} };
   var loadout = [];
 
   function load() {
