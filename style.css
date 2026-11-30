@@ -179,7 +179,39 @@ h1 {
 .group-body[hidden] { display: none; }
 .item { display: flex; align-items: center; gap: 8px; padding: 4px 0; font-size: .9rem; cursor: pointer; }
 .item img { width: 26px; height: 26px; flex: none; }
-input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent); flex: none; margin: 0; }
+input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-grid;
+  place-content: center;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  flex: none;
+  border: 2px solid var(--outline);
+  border-radius: 0;
+  background: var(--panel);
+  cursor: pointer;
+}
+input[type="checkbox"]:hover { border-color: var(--muted); }
+input[type="checkbox"]:checked,
+input[type="checkbox"]:indeterminate { border-color: var(--accent); background: var(--accent); }
+input[type="checkbox"]:checked::before {
+  content: "";
+  width: 10px;
+  height: 6px;
+  margin-top: -2px;
+  border: solid var(--accent-ink);
+  border-width: 0 0 2px 2px;
+  transform: rotate(-45deg);
+}
+input[type="checkbox"]:indeterminate::before {
+  content: "";
+  width: 8px;
+  height: 2px;
+  background: var(--accent-ink);
+}
+input[type="checkbox"]:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
 
 footer { color: var(--muted); font-size: .8rem; padding-bottom: 32px; }
 footer a { color: var(--text); }
