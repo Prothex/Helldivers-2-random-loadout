@@ -4,7 +4,7 @@ Just an AI generated random loadout generator.
 
 A small static page that rolls a random four-stratagem loadout for Helldivers 2.
 
-- **Locked mode**: at most one vehicle, one backpack and one support weapon. Support weapons that come with a backpack (Recoilless Rifle, Autocannon, Spear, Airburst, W.A.S.P., Apex, Cremator, C4 Pack, Belt-Fed GL, Maxigun) use up the backpack slot too.
+- **Restricted mode**: at most one vehicle, one backpack and one support weapon. Support weapons that come with a backpack (Recoilless Rifle, Autocannon, Spear, Airburst, W.A.S.P., Apex, Cremator, C4 Pack, Belt-Fed GL, Maxigun) use up the backpack slot too.
 - **Pure random**: any four distinct stratagems from the pool.
 - **Pool**: turn whole warbonds or single stratagems on and off. Choices are saved in the browser.
 - Tap a rolled stratagem to reroll only that slot.

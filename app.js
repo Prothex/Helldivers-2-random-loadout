@@ -22,14 +22,14 @@
   // ---- State -------------------------------------------------------------
   // `disabled` holds names of stratagems removed from the pool, so stratagems
   // added to data.js later are in the pool by default.
-  var state = { mode: "locked", disabled: {}, open: {} };
+  var state = { mode: "restricted", disabled: {}, open: {} };
   var loadout = [];
 
   function load() {
     try {
       var saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
       if (saved) {
-        if (saved.mode === "pure" || saved.mode === "locked") state.mode = saved.mode;
+        if (saved.mode === "pure" || saved.mode === "restricted") state.mode = saved.mode;
         (saved.disabled || []).forEach(function (n) { state.disabled[n] = true; });
       }
     } catch (e) { /* storage unavailable: use defaults */ }
@@ -48,7 +48,7 @@
   function pool() { return DATA.stratagems.filter(inPool); }
 
   // ---- Rules -------------------------------------------------------------
-  // Locked mode: at most one support weapon, one item using the backpack slot
+  // Restricted mode: at most one support weapon, one item using the backpack slot
   // (backpacks and support weapons that come with a backpack), one vehicle.
   function fits(candidate, others) {
     if (state.mode === "pure") return true;
@@ -81,7 +81,7 @@
       setMessage(picked.length === 0
         ? "The pool is empty. Turn some stratagems on below."
         : "Only " + picked.length + " stratagem" + (picked.length === 1 ? "" : "s") +
-          " could be picked from the current pool" + (state.mode === "locked" ? " with locked rules." : "."));
+          " could be picked from the current pool" + (state.mode === "restricted" ? " with restricted rules." : "."));
     } else {
       setMessage("");
     }
